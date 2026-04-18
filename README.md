@@ -27,6 +27,23 @@ Today, Evolution API is not limited to WhatsApp. It integrates with various plat
 ## Looking for a Lightweight Version?
 For those who need a more streamlined and performance-optimized version, check out [Evolution API Lite](https://github.com/EvolutionAPI/evolution-api-lite). It's designed specifically for microservices, focusing solely on connectivity without integrations or audio conversion features. Ideal for environments that prioritize simplicity and efficiency.
 
+## Quick Deploy Notes
+
+This repository already includes a Dockerfile and a production start command, so the easiest path to GitHub and Railway is:
+
+1. Push the repository to GitHub.
+2. Configure the required environment variables in Railway.
+3. Deploy from the Dockerfile instead of trying to run the project in a local-only mode.
+
+Useful settings to review before deploy:
+
+- `SERVER_URL` should point to your public Railway URL, not `localhost`.
+- `DATABASE_CONNECTION_URI` must point to a reachable PostgreSQL instance.
+- `CACHE_REDIS_URI` should point to a reachable Redis instance if Redis is enabled.
+- `AUTHENTICATION_API_KEY` should be treated as a secret and never committed.
+
+If you are using the default Docker workflow, Railway can build and start the app with the existing `Dockerfile` and `npm run start:prod` entrypoint.
+
 ## Types of Connections
 
 Evolution API supports multiple types of connections to WhatsApp, enabling flexible and powerful integration options:
